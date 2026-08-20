@@ -3,7 +3,13 @@
 import { useRef } from "react";
 import Icon from "../Icon";
 
-export default function ChatInput({ value, onChange, onSend, disabled }) {
+export default function ChatInput({
+  value,
+  onChange,
+  onSend,
+  onStop,
+  isGenerating,
+}) {
   const textareaRef = useRef(null);
 
   function resize() {
@@ -56,7 +62,7 @@ export default function ChatInput({ value, onChange, onSend, disabled }) {
             onKeyDown={handleKeyDown}
             placeholder="Ask anything..."
             rows={1}
-            disabled={disabled}
+            disabled={isGenerating}
             className="flex-grow bg-transparent border-none focus:ring-0 focus:outline-none text-on-surface text-base py-3 px-2 min-h-[56px] max-h-48 resize-none chat-scroll"
           />
 
@@ -68,15 +74,26 @@ export default function ChatInput({ value, onChange, onSend, disabled }) {
             >
               <Icon name="mic" />
             </button>
-            <button
-              type="button"
-              onClick={onSend}
-              disabled={disabled || !value.trim()}
-              className="w-12 h-12 primary-gradient rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary-container/20 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110"
-              aria-label="Send message"
-            >
-              <Icon name="arrow_upward" />
-            </button>
+            {isGenerating ? (
+              <button
+                type="button"
+                onClick={onStop}
+                className="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container shadow-lg active:scale-95 transition-all hover:brightness-110"
+                aria-label="Stop generating"
+              >
+                <Icon name="stop" filled />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onSend}
+                disabled={!value.trim()}
+                className="w-12 h-12 primary-gradient rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary-container/20 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110"
+                aria-label="Send message"
+              >
+                <Icon name="arrow_upward" />
+              </button>
+            )}
           </div>
         </div>
       </div>

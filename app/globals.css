@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
 
 @theme inline {
   --color-secondary: #bbc3ff;
@@ -88,4 +89,158 @@ body {
 
 .glow-cyan:focus-within {
   box-shadow: 0 0 15px rgba(0, 219, 233, 0.3);
+}
+
+.markdown-response {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.markdown-response > :first-child {
+  margin-top: 0;
+}
+
+.markdown-response > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-response p,
+.markdown-response ul,
+.markdown-response ol,
+.markdown-response blockquote,
+.markdown-response table,
+.markdown-response .code-block {
+  margin: 0.75rem 0;
+}
+
+.markdown-response h1,
+.markdown-response h2,
+.markdown-response h3,
+.markdown-response h4 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--color-on-surface);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.markdown-response h1 {
+  font-size: 1.5rem;
+}
+
+.markdown-response h2 {
+  font-size: 1.25rem;
+}
+
+.markdown-response h3 {
+  font-size: 1.1rem;
+}
+
+.markdown-response ul,
+.markdown-response ol {
+  padding-left: 1.5rem;
+}
+
+.markdown-response ul {
+  list-style: disc;
+}
+
+.markdown-response ol {
+  list-style: decimal;
+}
+
+.markdown-response li {
+  margin: 0.3rem 0;
+}
+
+.markdown-response blockquote {
+  border-left: 3px solid var(--color-primary-fixed-dim);
+  padding-left: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+.markdown-response a {
+  color: var(--color-primary-fixed);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-response :not(pre) > code {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9em;
+}
+
+.markdown-response table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdown-response th,
+.markdown-response td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.markdown-response th {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.code-block {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background: #0d1117;
+}
+
+.code-block-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.45rem 0.7rem;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.code-block-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.4rem;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.code-block-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-primary-fixed);
+}
+
+.code-block-toolbar .material-symbols-outlined {
+  font-size: 0.9rem;
+}
+
+.code-block pre {
+  overflow-x: auto;
+  padding: 1rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.code-block pre code.hljs {
+  display: block;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
 }
