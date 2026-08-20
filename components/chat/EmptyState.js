@@ -1,6 +1,6 @@
 import Icon from "../Icon";
 import SuggestedPrompts from "./SuggestedPrompts";
-import { suggestedPrompts } from "@/lib/mock-data";
+import { suggestedPrompts } from "../../lib/mock-data";
 
 export default function EmptyState({ projectName, onSelectPrompt }) {
   return (

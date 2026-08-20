@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getProjectName } from "@/lib/config";
-import { getMockReply } from "@/lib/mock-data";
+import { getProjectName } from "../../lib/config";
 import Sidebar from "./Sidebar";
 import ChatHeader from "./ChatHeader";
 import EmptyState from "./EmptyState";
@@ -28,33 +27,80 @@ export default function ChatApp() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, isTyping]);
 
-  function sendMessage(text) {
+  async function sendMessage(text) {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;
 
-    const userMessage = createMessage("user", trimmed);
-    let msgObj = {
-      id: String(messageId + 1),
-      role: "user",
-      content: trimmed,
-    }
-    console.log(msgObj);
-    setMessages((prev) => [...prev, msgObj]);
-    setInput("");
     setIsTyping(true);
+    const userMessage = createMessage("user", trimmed);
+    const requestMessages = [...messages, userMessage];
+    setMessages(requestMessages);
+    setInput("");
 
-    setTimeout(() => {
-      const reply = createMessage("assistant", getMockReply(trimmed));
-      let replayObj = {
-        id: String(messageId + 2),
-        role: "assistant",
-        content: getMockReply(trimmed),
+    let assistantMessage;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messages: requestMessages.map(({ role, content }) => ({
+            role,
+            content,
+          })),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("The chat request failed");
       }
-      console.log(replayObj);
-      
-      setMessages((prev) => [...prev, replayObj]);
+
+      if (!response.body) {
+        throw new Error("The chat response did not contain a stream");
+      }
+
+      assistantMessage = createMessage("assistant", "");
+      setMessages((prev) => [...prev, assistantMessage]);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const content = decoder.decode(value, { stream: true });
+        setMessages((prev) =>
+          prev.map((message) =>
+            message.id === assistantMessage.id
+              ? { ...message, content: message.content + content }
+              : message,
+          ),
+        );
+      }
+    } catch (error) {
+      console.error("Unable to send message:", error);
+      const errorText = "Sorry, I could not generate a response.";
+
+      if (assistantMessage) {
+        setMessages((prev) =>
+          prev.map((message) =>
+            message.id === assistantMessage.id
+              ? { ...message, content: message.content || errorText }
+              : message,
+          ),
+        );
+      } else {
+        setMessages((prev) => [
+          ...prev,
+          createMessage("assistant", errorText),
+        ]);
+      }
+    } finally {
       setIsTyping(false);
-    }, 800);
+    }
   }
 
   const hasMessages = messages.length > 0;
@@ -73,7 +119,7 @@ export default function ChatApp() {
           {hasMessages ? (
             <div className="py-8">
               <MessageList messages={messages} />
-              {isTyping && (
+              {isTyping && messages.at(-1)?.role !== "assistant" && (
                 <div className="flex justify-start w-full max-w-[900px] mx-auto mt-4">
                   <div className="glass-panel inner-glow rounded-2xl rounded-bl-md px-4 py-3">
                     <span className="flex gap-1">
@@ -86,7 +132,10 @@ export default function ChatApp() {
               )}
             </div>
           ) : (
-            <EmptyState projectName={projectName} onSelectPrompt={sendMessage} />
+            <EmptyState
+              projectName={projectName}
+              onSelectPrompt={sendMessage}
+            />
           )}
         </div>
 

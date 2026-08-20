@@ -1,5 +1,5 @@
 import Icon from "../Icon";
-import { chatHistory } from "@/lib/mock-data";
+import { chatHistory } from "../../lib/mock-data";
 
 function HistoryGroup({ label, items }) {
   return (
@@ -28,7 +28,9 @@ export default function Sidebar({ projectName }) {
   return (
     <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-72 flex-col p-6 bg-surface-container/10 backdrop-blur-xl border-r border-outline-variant/20 z-50">
       <div className="mb-10">
-        <h1 className="text-2xl font-bold text-primary-fixed mb-2">{projectName}</h1>
+        <h1 className="text-2xl font-bold text-primary-fixed mb-2">
+          {projectName}
+        </h1>
         <p className="text-on-surface-variant opacity-70">Pro Workspace</p>
       </div>
 
@@ -69,7 +71,9 @@ export default function Sidebar({ projectName }) {
         </button>
 
         <div className="mt-4 p-4 bg-gradient-to-br from-primary-container/10 to-secondary-container/10 border border-primary/20 rounded-xl">
-          <p className="text-sm font-semibold text-primary-fixed mb-2">Upgrade to Plus</p>
+          <p className="text-sm font-semibold text-primary-fixed mb-2">
+            Upgrade to Plus
+          </p>
           <p className="text-[11px] text-on-surface-variant leading-tight mb-4">
             Unlock GPT-4 and advanced reasoning tools.
           </p>
